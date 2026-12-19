@@ -1,0 +1,14 @@
+Chrome trace summary (2026-12-19T03:57:40.393Z), https://statbecb155.z23.web.core.windows.net, viewport 1600x900, headless Chromium
+Feed: simulator 10,000 ticks/s over 2,000 instruments x 25 venues; gateway in 9992/s, out 9988/s after conflation, 20 frames/s; client counter 9,590/s
+Trace window: 15 s, 5884 main-thread tasks, 902 frame windows of 16.7 ms
+Main-thread busy time per frame: p50 1.44 ms, p95 6.82 ms, p99 10.80 ms; windows over 16 ms: 2
+Long tasks (> 50 ms): 0; longest task 12.4 ms
+requestAnimationFrame intervals: p50 16.70 ms, p95 16.80 ms, intervals > 25 ms: 0 of 899
+Budget: p95 busy time < 16 ms -> PASS
+
+Heap snapshots (2026-12-19T03:57:40.395Z), forced GC before each
+t=0:     used JS heap 42.83 MB, snapshot file 167.60 MB
+t=120s: used JS heap 42.72 MB, snapshot file 167.77 MB
+Growth: -0.26 % (budget < 10 %) -> PASS
+Samples every 30 s (before GC): t+30s 53.43 MB, t+60s 49.57 MB, t+90s 63.04 MB, t+120s 45.6 MB
+Ticks processed during the run: 9998/s at the end

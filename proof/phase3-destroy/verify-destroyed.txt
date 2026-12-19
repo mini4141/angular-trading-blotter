@@ -1,0 +1,13 @@
+verify-destroyed @ 2026-12-19T04:26:59Z (subscription redacted, region southeastasia)
+OK    resource group rg-angular-trading-blotter exists
+OK    Cosmos DB accounts cosmos-atb-*
+OK    container registries acratb*
+OK    storage accounts (static site) statb*
+OK    Container Apps environments cae-atb
+OK    Container Apps in rg-angular-trading-blotter
+OK    virtual networks vnet-atb
+OK    Log Analytics workspaces law-atb-*
+OK    managed environment infrastructure groups ME_cae-atb*
+--- tag query (Project=angular-trading-blotter)
+OK    no tagged resources
+RESULT: nothing billable remains

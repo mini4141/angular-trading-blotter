@@ -160,4 +160,5 @@ writeFileSync(
   ].join('\n') + '\n',
 );
 console.log(`RESULT frames ${pass.frames ? 'PASS' : 'FAIL'} heap ${pass.heap ? 'PASS' : 'FAIL'}`);
-process.exit(pass.frames && pass.heap ? 0 : 1);
+// exitCode, not process.exit(): exiting while the CDP pipe closes trips a libuv assertion on Windows.
+process.exitCode = pass.frames && pass.heap ? 0 : 1;

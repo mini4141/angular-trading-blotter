@@ -30,7 +30,7 @@ resource "azurerm_container_app" "redis" {
       image   = "docker.io/library/redis:7.4-alpine"
       cpu     = 0.25
       memory  = "0.5Gi"
-      command = ["redis-server", "--save", "", "--appendonly", "no"]
+      command = ["redis-server", "--appendonly", "no"]
     }
   }
 }

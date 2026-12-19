@@ -1,0 +1,91 @@
+# Deployed resources @ 2026-12-19T03:53:28Z (subscription redacted)
+web: https://statbecb155.z23.web.core.windows.net/
+gateway: https://gateway.nicebay-047ce773.southeastasia.azurecontainerapps.io
+
+Name               Location
+-----------------  -------------
+acratbecb155       southeastasia
+statbecb155        southeastasia
+vnet-atb           southeastasia
+law-atb-ecb155     southeastasia
+cosmos-atb-ecb155  southeastasia
+cae-atb            southeastasia
+redis              southeastasia
+gateway            southeastasia
+simulator          southeastasia
+
+# Container apps
+redis
+gateway
+simulator
+
+# Resources with type (az resource list)
+acratbecb155       Microsoft.ContainerRegistry/registries
+statbecb155        Microsoft.Storage/storageAccounts
+vnet-atb           Microsoft.Network/virtualNetworks
+law-atb-ecb155     Microsoft.OperationalInsights/workspaces
+cosmos-atb-ecb155  Microsoft.DocumentDB/databaseAccounts
+cae-atb            Microsoft.App/managedEnvironments
+redis              Microsoft.App/containerApps
+gateway            Microsoft.App/containerApps
+simulator          Microsoft.App/containerApps
+
+# Cosmos DB for MongoDB
+{
+  "capabilities": [
+    "EnableMongo",
+    "EnableServerless",
+    "DisableRateLimitingResponses"
+  ],
+  "ipRules": 0,
+  "kind": "MongoDB",
+  "publicNetworkAccess": "Enabled",
+  "serverVersion": "7.0",
+  "vnetFilter": true,
+  "vnetRules": 1
+}
+
+# Container apps
+{
+  "cpu": 0.25,
+  "exposedPort": 6379,
+  "image": "docker.io/library/redis:7.4-alpine",
+  "ingressExternal": false,
+  "memory": "0.5Gi",
+  "minReplicas": 1,
+  "name": "redis",
+  "status": "Running",
+  "targetPort": 6379,
+  "transport": "Tcp"
+}
+{
+  "cpu": 0.5,
+  "exposedPort": 0,
+  "image": "acratbecb155.azurecr.io/atb/gateway:v034243",
+  "ingressExternal": true,
+  "memory": "1Gi",
+  "minReplicas": 1,
+  "name": "gateway",
+  "status": "Running",
+  "targetPort": 3000,
+  "transport": "Auto"
+}
+{
+  "cpu": 0.5,
+  "exposedPort": null,
+  "image": "acratbecb155.azurecr.io/atb/simulator:v034243",
+  "ingressExternal": null,
+  "memory": "1Gi",
+  "minReplicas": 1,
+  "name": "simulator",
+  "status": "Running",
+  "targetPort": null,
+  "transport": null
+}
+
+# Static website
+{
+  "minTls": "TLS1_2",
+  "primaryWeb": "https://statbecb155.z23.web.core.windows.net/",
+  "sku": "Standard_LRS"
+}

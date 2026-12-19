@@ -1,0 +1,8 @@
+03:59:49 remove the container apps first: terraform apply -var deploy_apps=false
+web_url = "https://statbecb155.z23.web.core.windows.net/"
+04:00:49 empty ACR acratbecb155
+04:01:07 empty the static website container in statbecb155
+04:01:16 terraform destroy
+azurerm_resource_group.rg: Destruction complete after 15s
+Destroy complete! Resources: 12 destroyed.
+04:26:57 destroy finished 2026-12-19T04:26:57Z

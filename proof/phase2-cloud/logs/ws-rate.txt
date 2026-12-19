@@ -1,0 +1,2 @@
+Gateway /stats from the PC @ 2026-12-19T03:57:54Z
+{"inPerSec":10008,"outPerSec":9984,"framesPerSec":20,"clients":1,"skipped":172}

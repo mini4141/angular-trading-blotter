@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="21.809893000000002">
+<testsuite name="blotter.spec.ts" timestamp="2026-12-19T03:54:25.176Z" hostname="chromium" tests="3" failures="0" skipped="0" time="20.413" errors="0">
+<testcase name="blotter loads 50,000 rows and prices stream in" classname="blotter.spec.ts" time="9.009">
+</testcase>
+<testcase name="issuer filter narrows the grid and filtered rows keep updating" classname="blotter.spec.ts" time="8.216">
+</testcase>
+<testcase name="order ticket (federated remote) submits an order that comes back over the WebSocket" classname="blotter.spec.ts" time="3.188">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 [chromium] › e2e\src\blotter.spec.ts:6:1 › blotter loads 50,000 rows and prices stream in (9.0s)
+  ok 2 [chromium] › e2e\src\blotter.spec.ts:19:1 › issuer filter narrows the grid and filtered rows keep updating (8.2s)
+  ok 3 [chromium] › e2e\src\blotter.spec.ts:28:1 › order ticket (federated remote) submits an order that comes back over the WebSocket (3.2s)
+
+  3 passed (21.8s)

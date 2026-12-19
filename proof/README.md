@@ -26,3 +26,22 @@ Each artifact on one line, with what it proves. Phase 1 runs on the PC (Docker C
 | `phase1-local/logs/nx-graph.txt`, `nx-graph.json` | Project graph with tags and dependencies |
 | `phase1-local/logs/gateway.log` | Structured JSON logs of the gateway (seed, tick rate, connections, orders) |
 | `phase1-local/logs/ci-run.txt` | `gh run view` of the green CI run |
+
+## Phase 2: Azure (southeastasia)
+
+| Artifact | Proves |
+|---|---|
+| `phase2-cloud/screenshots/01-cloud-blotter.png` | The shell on the Azure static website, 50,000 rows from Cosmos DB, live ticks from the Container Apps gateway |
+| `phase2-cloud/screenshots/02-cloud-order-ticket.png` | Federated order ticket loaded from `/order-ticket/` on the static site; order stored in Cosmos DB, NEW then FILLED over `/ws/orders` |
+| `phase2-cloud/tests/playwright-report/`, `playwright-junit.xml`, `playwright.txt` | The same 3 end-to-end tests pass against the cloud URLs |
+| `phase2-cloud/logs/cloud-perf.txt` | Shortened performance run on Azure: p95 busy time 6.82 ms, 0 long tasks, heap -0.26 % over 120 s |
+| `phase2-cloud/logs/law-gateway.txt` | Log Analytics (`ContainerAppConsoleLogs_CL`): simulator 10,000 ticks/s, gateway in/out rates with a connected client, order accepted |
+| `phase2-cloud/logs/ws-rate.txt` | Gateway `/stats` read from the PC over HTTPS |
+| `phase2-cloud/resources.txt` | Deployed resources and types; Cosmos DB serverless with VNet filter (1 rule, 0 IP rules); Container Apps images, sizes and ingress (Redis internal TCP, gateway external) |
+
+## Phase 3: destroy
+
+| Artifact | Proves |
+|---|---|
+| `phase3-destroy/verify-destroyed.txt` | No resource group, Cosmos DB account, ACR, storage account, Container Apps environment or apps, VNet, Log Analytics workspace or managed-environment group left |
+| `phase3-destroy/destroy.log` | `scripts/destroy.sh` output: apps removed first, ACR and `$web` emptied, `terraform destroy` |

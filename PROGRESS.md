@@ -1,6 +1,6 @@
 # PROGRESS
 
-Cloud window: not started.
+Cloud window: 2026-12-19T03:42:43Z (first resource) to 04:26:57Z (destroy finished): 44 min, of which about 25 min was the Container Apps environment deletion. verify-destroyed exit 0.
 
 ## Disk baseline (operation 4, 2026-12-19 01:52Z)
 
@@ -14,11 +14,14 @@ Cloud window: not started.
 
 ## Phases
 
+Note: the first deploy run failed at the Redis app (empty `--save` argument); fixed and re-run within the same window.
+
+
 - [x] Phase 0: scaffold (Nx workspace, README, PROGRESS, DECISIONS, CI, .gitignore, .gitattributes, .env.example)
 - [x] Phase 1: local build and proof (test-all 8/8 PASS, CI green on main)
-- [ ] Phase 2: cloud showcase (Azure)
-- [ ] Phase 3: destroy and verify
-- [ ] Phase 4: write-up
+- [x] Phase 2: cloud showcase (Azure): full proof, Playwright 3/3, perf p95 6.82 ms, heap -0.26 %
+- [x] Phase 3: destroy and verify (12 resources destroyed, nothing billable remains)
+- [x] Phase 4: write-up (docs/PORTFOLIO.md, README, proof index, DECISIONS, AI_USAGE)
 
 ## Requirement coverage (SPECS.md §2)
 
@@ -46,7 +49,7 @@ Cloud window: not started.
 - [x] NestJS 11, MongoDB, Redis
 - [x] Jest, RxJS marble tests, Storybook, Playwright, Lighthouse CI
 - [x] Docker, Docker Compose
-- [ ] Azure: Blob static website, Container Apps, Cosmos DB for MongoDB, ACR, Log Analytics (Phase 2)
+- [x] Azure: Blob static website, Container Apps, Cosmos DB for MongoDB, ACR, Log Analytics
 - [x] Terraform (azurerm), GitHub Actions (Nx affected)
 - [x] Markdown, Mermaid
 
@@ -58,10 +61,10 @@ Cloud window: not started.
 
 ## Phase 2: Cloud (SPECS.md §10)
 
-- [ ] `screenshots/01-cloud-blotter.png`, `02-cloud-order-ticket.png`
-- [ ] `logs/cloud-perf.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-blotter.png`, `02-cloud-order-ticket.png`
+- [x] `logs/cloud-perf.txt`, `resources.txt`
 
 ## Phase 3: Destroy (SPECS.md §11)
 
-- [ ] `destroy.sh` scales apps to 0, empties ACR and the static container, deletes the resource group
-- [ ] `verify-destroyed.sh`: no resource group, Cosmos DB account, ACR or static site
+- [x] `destroy.sh` scales apps to 0, empties ACR and the static container, deletes the resource group
+- [x] `verify-destroyed.sh`: no resource group, Cosmos DB account, ACR or static site

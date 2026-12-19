@@ -4,7 +4,7 @@
 
 A real-time trading blotter in an Nx monorepo. An Angular 19 shell (zoneless, Signals, OnPush) streams quotes over WebSockets, batches them with RxJS into an NgRx Signal Store and renders 50,000 rows (2,000 instruments on 25 venues) in a virtualised AG Grid with price flashes and a depth bar. The order ticket is a separate Nx app loaded through Module Federation. A NestJS 11 gateway fans out ticks from Redis and stores orders in MongoDB. Every UI primitive comes from a shared library documented in Storybook.
 
-**Headline:** at 10,000 ticks per second the 95th percentile main-thread time per frame stays under 16 ms, and the heap stays within 10 percent over five minutes (`proof/phase1-local/logs/perf-trace.txt`, `heap.txt`).
+**Headline:** at 10,000 ticks per second the 95th percentile main-thread time per frame is 7.8 ms locally and 6.8 ms on Azure (budget 16 ms), with no long tasks, and the heap grows 0.02 % over five minutes (budget 10 %). See `proof/phase1-local/logs/perf-trace.txt`, `heap.txt` and `proof/phase2-cloud/logs/cloud-perf.txt`.
 
 ## Architecture
 
@@ -51,7 +51,8 @@ scripts/dev-down.sh        # stop (--purge also removes the volume and images)
 
 ```bash
 az login
-scripts/deploy.sh          # Terraform + images to ACR + static site + seed + cloud tests
+scripts/deploy.sh          # Terraform (platform, then apps), images to ACR, static site upload, seed
+scripts/cloud-test.sh      # Playwright, short perf run, screenshots, Log Analytics query
 scripts/destroy.sh         # idempotent
 scripts/verify-destroyed.sh
 ```
