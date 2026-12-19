@@ -1,0 +1,25 @@
+storeDir: .local/pnpm-store
+allowBuilds:
+  nx: true
+  esbuild: true
+  "@parcel/watcher": false
+  lmdb: false
+  msgpackr-extract: false
+  nice-napi: false
+  "@swc/core": true
+  core-js: false
+  unrs-resolver: true
+  "@nestjs/core": false
+  sharp: false
+autoInstallPeers: true
+strictPeerDependencies: false
+overrides:
+  webpack: 5.105.0
+  playwright: 1.65.2
+  playwright-core: 1.65.2
+  "@playwright/test": 1.65.2
+  storybook: 8.6.14
+  "@storybook/core": 8.6.14
+  "@storybook/angular": 8.6.14
+  "@storybook/test": 8.6.14
+  "@storybook/instrumenter": 8.6.14

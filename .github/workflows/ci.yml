@@ -1,0 +1,48 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: nrwl/nx-set-shas@v4
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint, test, build (Nx affected)
+        run: pnpm exec nx affected -t lint test build --base=$NX_BASE --head=$NX_HEAD --configuration=production
+      - name: Full build for the stack
+        run: pnpm exec nx run-many -t build -p gateway simulator shell orderTicket --configuration=production
+      - name: Storybook build and interaction tests
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec nx run shared-ui:test-storybook
+      - name: Start the stack (Mongo, Redis, gateway, simulator, nginx)
+        run: docker compose up -d --build --wait
+      - name: Playwright end-to-end
+        run: pnpm exec playwright test -c e2e/playwright.config.ts
+      - name: Short performance run (60 s)
+        run: PERF_SECONDS=60 node tools/perf/run.mjs
+      - name: Lighthouse CI
+        run: pnpm exec lhci autorun --config=tools/lighthouse/lighthouserc.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: dist/*-report*
+          if-no-files-found: ignore
+      - if: always()
+        run: docker compose down -v

@@ -1,0 +1,54 @@
+# Local stack. Project name `atb` and the label below scope every container, network and volume for cleanup.
+name: atb
+x-labels: &labels
+  project: angular-trading-blotter
+services:
+  mongo:
+    image: mongo:8.0
+    labels: *labels
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    labels: *labels
+    ports: ["6379:6379"]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+  gateway:
+    build: { context: ., dockerfile: apps/gateway/Dockerfile, labels: *labels }
+    image: atb/gateway:dev
+    labels: *labels
+    ports: ["3000:3000"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: blotter
+      REDIS_URL: redis://redis:6379
+      FRAME_MS: ${FRAME_MS:-50}
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  simulator:
+    build: { context: ., dockerfile: apps/simulator/Dockerfile, labels: *labels }
+    image: atb/simulator:dev
+    labels: *labels
+    ports: ["8081:8080"]
+    environment:
+      REDIS_URL: redis://redis:6379
+      TICK_RATE: ${TICK_RATE:-10000}
+    depends_on:
+      redis: { condition: service_healthy }
+  web:
+    build: { context: ., dockerfile: deploy/nginx/Dockerfile, labels: *labels }
+    image: atb/web:dev
+    labels: *labels
+    ports: ["8080:8080"]
+volumes:
+  mongo-data:
+    labels: *labels

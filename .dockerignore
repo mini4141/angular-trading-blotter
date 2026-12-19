@@ -1,0 +1,6 @@
+**
+!dist/apps/gateway/**
+!dist/apps/simulator/**
+!dist/apps/shell/**
+!dist/apps/order-ticket/**
+!deploy/nginx/**
