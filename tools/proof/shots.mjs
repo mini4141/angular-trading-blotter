@@ -50,6 +50,7 @@ if (mode === 'cloud') {
   const graph = resolve('dist/graph/index.html');
   if (existsSync(graph)) {
     await page.goto(pathToFileURL(graph).href);
+    await page.getByRole('button', { name: 'Show all projects' }).click();
     await page.waitForTimeout(4000);
     await shot('04-nx-graph.png');
   }

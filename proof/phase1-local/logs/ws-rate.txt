@@ -1,0 +1,36 @@
+WebSocket feed rate @ 2026-12-19T03:41:11Z
+--- gateway /stats (in = ticks from Redis, out = ticks sent after 50 ms conflation)
+{"inPerSec":9996,"outPerSec":9901,"framesPerSec":19.8,"clients":0,"skipped":0}
+--- gateway tick-rate log lines (every 5 s)
+{"ts":"2026-12-19T03:39:13.673Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9994,"outPerSec":9983,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:18.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9994,"outPerSec":9991,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:23.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10002,"outPerSec":9871,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:28.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10000,"outPerSec":10006,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:33.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10000,"outPerSec":9897,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:38.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9996,"outPerSec":9966,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:43.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10002,"outPerSec":9990,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:48.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10008,"outPerSec":9878,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:53.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10006,"outPerSec":9998,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:39:58.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9990,"outPerSec":9985,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:03.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10008,"outPerSec":9911,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:08.673Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9988,"outPerSec":9985,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:13.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10014,"outPerSec":9885,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:18.673Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9986,"outPerSec":9952,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:23.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10012,"outPerSec":10002,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:28.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10002,"outPerSec":9969,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:33.672Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9984,"outPerSec":9899,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:38.675Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10008,"outPerSec":9974,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:43.675Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9998,"outPerSec":9908,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:48.676Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10006,"outPerSec":9993,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:53.676Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9996,"outPerSec":9988,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:58.677Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9998,"outPerSec":9887,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:41:03.677Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":10008,"outPerSec":9973,"framesPerSec":20,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:41:08.678Z","level":"info","context":"TickRate","msg":"tick-rate","inPerSec":9996,"outPerSec":9901,"framesPerSec":19.8,"clients":0,"skipped":0}
+{"ts":"2026-12-19T03:40:47.174Z","level":"info","context":"Simulator","msg":"sim-rate","perSec":10000,"rate":10000}
+{"ts":"2026-12-19T03:40:52.174Z","level":"info","context":"Simulator","msg":"sim-rate","perSec":10004,"rate":10000}
+{"ts":"2026-12-19T03:40:57.174Z","level":"info","context":"Simulator","msg":"sim-rate","perSec":9988,"rate":10000}
+{"ts":"2026-12-19T03:41:02.174Z","level":"info","context":"Simulator","msg":"sim-rate","perSec":10002,"rate":10000}
+{"ts":"2026-12-19T03:41:07.175Z","level":"info","context":"Simulator","msg":"sim-rate","perSec":10012,"rate":10000}
+{"ts":"2026-12-19T03:41:12.175Z","level":"info","context":"Simulator","msg":"sim-rate","perSec":9998,"rate":10000}
+--- client side (perf run with the blotter connected, proof/phase1-local/logs/perf-trace.txt)
+Feed: simulator 10,000 ticks/s over 2,000 instruments x 25 venues; gateway in 9998/s, out 9999/s after conflation, 20 frames/s; client counter 9,010/s

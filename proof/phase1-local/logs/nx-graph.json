@@ -1,0 +1,1146 @@
+{
+  "graph": {
+    "nodes": {
+      "data-access-orders": {
+        "name": "data-access-orders",
+        "type": "lib",
+        "data": {
+          "root": "libs/data-access/orders",
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "options": {},
+              "configurations": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "libs/data-access/orders/jest.config.ts",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            }
+          },
+          "name": "data-access-orders",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/data-access/orders/src",
+          "prefix": "atb",
+          "projectType": "library",
+          "tags": [
+            "type:data-access",
+            "scope:web"
+          ],
+          "implicitDependencies": []
+        }
+      },
+      "data-access-ticks": {
+        "name": "data-access-ticks",
+        "type": "lib",
+        "data": {
+          "root": "libs/data-access/ticks",
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "options": {},
+              "configurations": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "libs/data-access/ticks/jest.config.ts",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            }
+          },
+          "name": "data-access-ticks",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/data-access/ticks/src",
+          "prefix": "atb",
+          "projectType": "library",
+          "tags": [
+            "type:data-access",
+            "scope:web"
+          ],
+          "implicitDependencies": []
+        }
+      },
+      "orderTicket": {
+        "name": "orderTicket",
+        "type": "app",
+        "data": {
+          "root": "apps/order-ticket",
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "options": {},
+              "configurations": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/apps/order-ticket",
+                "index": "apps/order-ticket/src/index.html",
+                "main": "apps/order-ticket/src/main.ts",
+                "polyfills": [],
+                "tsConfig": "apps/order-ticket/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "apps/order-ticket/public"
+                  }
+                ],
+                "styles": [
+                  "apps/order-ticket/src/styles.scss"
+                ],
+                "scripts": [],
+                "customWebpackConfig": {
+                  "path": "apps/order-ticket/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "customWebpackConfig": {
+                    "path": "apps/order-ticket/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "executor": "@nx/angular:dev-server",
+              "options": {
+                "port": 4201,
+                "publicHost": "http://localhost:4201"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "orderTicket:build:production"
+                },
+                "development": {
+                  "buildTarget": "orderTicket:build:development"
+                }
+              },
+              "defaultConfiguration": "development",
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "orderTicket:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "apps/order-ticket/jest.config.ts",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "executor": "@nx/web:file-server",
+              "defaultConfiguration": "production",
+              "options": {
+                "buildTarget": "orderTicket:build",
+                "port": 4201,
+                "watch": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "orderTicket:build:development"
+                },
+                "production": {
+                  "buildTarget": "orderTicket:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "name": "orderTicket",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "atb",
+          "sourceRoot": "apps/order-ticket/src",
+          "tags": [
+            "type:app",
+            "scope:web"
+          ],
+          "implicitDependencies": []
+        }
+      },
+      "shared-ui": {
+        "name": "shared-ui",
+        "type": "lib",
+        "data": {
+          "root": "libs/shared-ui",
+          "targets": {
+            "build-storybook": {
+              "executor": "@storybook/angular:build-storybook",
+              "cache": true,
+              "outputs": [
+                "{options.outputDir}"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "externalDependencies": [
+                    "storybook",
+                    "@storybook/angular",
+                    "@storybook/test-runner"
+                  ]
+                }
+              ],
+              "options": {
+                "configDir": "libs/shared-ui/.storybook",
+                "browserTarget": "shared-ui:build-storybook",
+                "compodoc": false,
+                "outputDir": "dist/storybook/shared-ui"
+              },
+              "configurations": {
+                "ci": {
+                  "quiet": true
+                }
+              },
+              "parallelism": true
+            },
+            "storybook": {
+              "executor": "@storybook/angular:start-storybook",
+              "options": {
+                "configDir": "libs/shared-ui/.storybook",
+                "browserTarget": "shared-ui:build-storybook",
+                "compodoc": false,
+                "port": 4400
+              },
+              "configurations": {
+                "ci": {
+                  "quiet": true
+                }
+              },
+              "parallelism": true
+            },
+            "test-storybook": {
+              "executor": "nx:run-commands",
+              "options": {
+                "command": "node tools/storybook/test-static.mjs",
+                "cwd": ""
+              },
+              "dependsOn": [
+                "build-storybook"
+              ],
+              "configurations": {},
+              "parallelism": true
+            },
+            "static-storybook": {
+              "executor": "@nx/web:file-server",
+              "dependsOn": [
+                "build-storybook"
+              ],
+              "options": {
+                "buildTarget": "shared-ui:build-storybook",
+                "staticFilePath": "dist/storybook/shared-ui",
+                "spa": true
+              },
+              "configurations": {
+                "ci": {
+                  "buildTarget": "shared-ui:build-storybook:ci"
+                }
+              },
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "options": {},
+              "configurations": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "libs/shared-ui/jest.config.ts",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            }
+          },
+          "name": "shared-ui",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/shared-ui/src",
+          "prefix": "atb",
+          "projectType": "library",
+          "tags": [
+            "type:ui",
+            "scope:web"
+          ],
+          "implicitDependencies": []
+        }
+      },
+      "simulator": {
+        "name": "simulator",
+        "type": "app",
+        "data": {
+          "root": "apps/simulator",
+          "targets": {
+            "lint": {
+              "cache": true,
+              "options": {
+                "cwd": "apps/simulator",
+                "command": "eslint ."
+              },
+              "inputs": [
+                "default",
+                "^default",
+                "{workspaceRoot}/eslint.config.mjs",
+                "{projectRoot}/eslint.config.mjs",
+                "{workspaceRoot}/tools/eslint-rules/**/*",
+                {
+                  "externalDependencies": [
+                    "eslint"
+                  ]
+                }
+              ],
+              "outputs": [
+                "{options.outputFile}"
+              ],
+              "metadata": {
+                "technologies": [
+                  "eslint"
+                ],
+                "description": "Runs ESLint on project",
+                "help": {
+                  "command": "pnpm exec eslint --help",
+                  "example": {
+                    "options": {
+                      "max-warnings": 0
+                    }
+                  }
+                }
+              },
+              "executor": "nx:run-commands",
+              "configurations": {},
+              "parallelism": true
+            },
+            "build": {
+              "executor": "@nx/esbuild:esbuild",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "defaultConfiguration": "production",
+              "options": {
+                "platform": "node",
+                "outputPath": "dist/apps/simulator",
+                "format": [
+                  "cjs"
+                ],
+                "bundle": true,
+                "main": "apps/simulator/src/main.ts",
+                "tsConfig": "apps/simulator/tsconfig.app.json",
+                "assets": [
+                  "apps/simulator/src/assets"
+                ],
+                "generatePackageJson": false,
+                "esbuildOptions": {
+                  "sourcemap": true,
+                  "outExtension": {
+                    ".js": ".js"
+                  }
+                },
+                "thirdParty": true
+              },
+              "configurations": {
+                "development": {},
+                "production": {
+                  "esbuildOptions": {
+                    "sourcemap": false,
+                    "outExtension": {
+                      ".js": ".js"
+                    }
+                  }
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production"
+              ]
+            },
+            "serve": {
+              "executor": "@nx/js:node",
+              "defaultConfiguration": "development",
+              "dependsOn": [
+                "build"
+              ],
+              "options": {
+                "buildTarget": "simulator:build",
+                "runBuildTargetDependencies": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "simulator:build:development"
+                },
+                "production": {
+                  "buildTarget": "simulator:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "name": "simulator",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "apps/simulator/src",
+          "projectType": "application",
+          "tags": [
+            "type:app",
+            "scope:server"
+          ],
+          "implicitDependencies": []
+        }
+      },
+      "gateway": {
+        "name": "gateway",
+        "type": "app",
+        "data": {
+          "root": "apps/gateway",
+          "targets": {
+            "lint": {
+              "cache": true,
+              "options": {
+                "cwd": "apps/gateway",
+                "command": "eslint ."
+              },
+              "inputs": [
+                "default",
+                "^default",
+                "{workspaceRoot}/eslint.config.mjs",
+                "{projectRoot}/eslint.config.mjs",
+                "{workspaceRoot}/tools/eslint-rules/**/*",
+                {
+                  "externalDependencies": [
+                    "eslint"
+                  ]
+                }
+              ],
+              "outputs": [
+                "{options.outputFile}"
+              ],
+              "metadata": {
+                "technologies": [
+                  "eslint"
+                ],
+                "description": "Runs ESLint on project",
+                "help": {
+                  "command": "pnpm exec eslint --help",
+                  "example": {
+                    "options": {
+                      "max-warnings": 0
+                    }
+                  }
+                }
+              },
+              "executor": "nx:run-commands",
+              "configurations": {},
+              "parallelism": true
+            },
+            "build": {
+              "executor": "@nx/webpack:webpack",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "defaultConfiguration": "production",
+              "options": {
+                "target": "node",
+                "compiler": "tsc",
+                "outputPath": "dist/apps/gateway",
+                "main": "apps/gateway/src/main.ts",
+                "tsConfig": "apps/gateway/tsconfig.app.json",
+                "assets": [
+                  "apps/gateway/src/assets"
+                ],
+                "webpackConfig": "apps/gateway/webpack.config.js",
+                "generatePackageJson": true
+              },
+              "configurations": {
+                "development": {},
+                "production": {}
+              },
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production"
+              ]
+            },
+            "serve": {
+              "executor": "@nx/js:node",
+              "defaultConfiguration": "development",
+              "dependsOn": [
+                "build"
+              ],
+              "options": {
+                "buildTarget": "gateway:build",
+                "runBuildTargetDependencies": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "gateway:build:development"
+                },
+                "production": {
+                  "buildTarget": "gateway:build:production"
+                }
+              },
+              "parallelism": true
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "apps/gateway/jest.config.ts",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            }
+          },
+          "name": "gateway",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "apps/gateway/src",
+          "projectType": "application",
+          "tags": [
+            "type:app",
+            "scope:server"
+          ],
+          "implicitDependencies": []
+        }
+      },
+      "models": {
+        "name": "models",
+        "type": "lib",
+        "data": {
+          "root": "libs/models",
+          "targets": {
+            "lint": {
+              "cache": true,
+              "options": {
+                "cwd": "libs/models",
+                "command": "eslint ."
+              },
+              "inputs": [
+                "default",
+                "^default",
+                "{workspaceRoot}/eslint.config.mjs",
+                "{projectRoot}/eslint.config.mjs",
+                "{workspaceRoot}/tools/eslint-rules/**/*",
+                {
+                  "externalDependencies": [
+                    "eslint"
+                  ]
+                }
+              ],
+              "outputs": [
+                "{options.outputFile}"
+              ],
+              "metadata": {
+                "technologies": [
+                  "eslint"
+                ],
+                "description": "Runs ESLint on project",
+                "help": {
+                  "command": "pnpm exec eslint --help",
+                  "example": {
+                    "options": {
+                      "max-warnings": 0
+                    }
+                  }
+                }
+              },
+              "executor": "nx:run-commands",
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "name": "models",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/models/src",
+          "projectType": "library",
+          "tags": [
+            "type:models",
+            "scope:shared"
+          ],
+          "implicitDependencies": []
+        }
+      },
+      "shell": {
+        "name": "shell",
+        "type": "app",
+        "data": {
+          "root": "apps/shell",
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "options": {},
+              "configurations": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/apps/shell",
+                "index": "apps/shell/src/index.html",
+                "main": "apps/shell/src/main.ts",
+                "polyfills": [],
+                "tsConfig": "apps/shell/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "apps/shell/public"
+                  }
+                ],
+                "styles": [
+                  "apps/shell/src/styles.scss"
+                ],
+                "scripts": [],
+                "customWebpackConfig": {
+                  "path": "apps/shell/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "800kb",
+                      "maximumError": "1.5mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "customWebpackConfig": {
+                    "path": "apps/shell/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "executor": "@nx/angular:module-federation-dev-server",
+              "options": {
+                "port": 4200,
+                "publicHost": "http://localhost:4200"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "shell:build:production"
+                },
+                "development": {
+                  "buildTarget": "shell:build:development"
+                }
+              },
+              "defaultConfiguration": "development",
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "shell:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "apps/shell/jest.config.ts",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "executor": "@nx/web:file-server",
+              "options": {
+                "buildTarget": "shell:build",
+                "port": 4200,
+                "spa": true
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "name": "shell",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "atb",
+          "sourceRoot": "apps/shell/src",
+          "tags": [
+            "type:app",
+            "scope:web"
+          ],
+          "implicitDependencies": [
+            "orderTicket"
+          ]
+        }
+      },
+      "e2e": {
+        "name": "e2e",
+        "type": "e2e",
+        "data": {
+          "root": "e2e",
+          "metadata": {
+            "targetGroups": {
+              "E2E (CI)": [
+                "e2e-ci--src/blotter.spec.ts",
+                "e2e-ci"
+              ]
+            }
+          },
+          "targets": {
+            "e2e": {
+              "executor": "nx:run-commands",
+              "options": {
+                "command": "playwright test -c e2e/playwright.config.ts",
+                "cwd": ""
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "e2e-ci--src/blotter.spec.ts": {
+              "options": {
+                "cwd": "e2e",
+                "env": {
+                  "PLAYWRIGHT_LIST_OUTPUT_DIR": "playwright-report\\src-blotter-spec-ts",
+                  "PLAYWRIGHT_JUNIT_OUTPUT_FILE": "..\\dist\\e2e-report\\src-blotter-spec-ts\\playwright-junit.xml",
+                  "PLAYWRIGHT_HTML_OUTPUT_DIR": "..\\dist\\e2e-report\\playwright-report\\src-blotter-spec-ts",
+                  "PLAYWRIGHT_HTML_REPORT": "..\\dist\\e2e-report\\playwright-report\\src-blotter-spec-ts"
+                },
+                "command": "playwright test src/blotter.spec.ts --output=..\\dist\\e2e-results\\src-blotter-spec-ts"
+              },
+              "parallelism": true,
+              "metadata": {
+                "technologies": [
+                  "playwright"
+                ],
+                "description": "Runs Playwright Tests in src/blotter.spec.ts in CI",
+                "help": {
+                  "command": "pnpm exec playwright test --help",
+                  "example": {
+                    "options": {
+                      "workers": 1
+                    }
+                  }
+                }
+              },
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                {
+                  "externalDependencies": [
+                    "@playwright/test"
+                  ]
+                }
+              ],
+              "outputs": [
+                "{workspaceRoot}/dist/e2e-results/src-blotter-spec-ts",
+                "{projectRoot}/playwright-report/src-blotter-spec-ts",
+                "{workspaceRoot}/dist/e2e-report/src-blotter-spec-ts/playwright-junit.xml",
+                "{workspaceRoot}/dist/e2e-report/playwright-report/src-blotter-spec-ts"
+              ],
+              "executor": "nx:run-commands",
+              "configurations": {},
+              "dependsOn": [
+                "^build"
+              ]
+            },
+            "e2e-ci": {
+              "executor": "nx:noop",
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                {
+                  "externalDependencies": [
+                    "@playwright/test"
+                  ]
+                }
+              ],
+              "outputs": [
+                "{workspaceRoot}/dist/e2e-results",
+                "{projectRoot}/playwright-report",
+                "{workspaceRoot}/dist/e2e-report/playwright-junit.xml",
+                "{workspaceRoot}/dist/e2e-report/playwright-report"
+              ],
+              "dependsOn": [
+                {
+                  "target": "e2e-ci--src/blotter.spec.ts",
+                  "projects": "self",
+                  "params": "forward"
+                }
+              ],
+              "parallelism": false,
+              "metadata": {
+                "technologies": [
+                  "playwright"
+                ],
+                "description": "Runs Playwright Tests in CI",
+                "nonAtomizedTarget": "e2e",
+                "help": {
+                  "command": "pnpm exec playwright test --help",
+                  "example": {
+                    "options": {
+                      "workers": 1
+                    }
+                  }
+                }
+              },
+              "configurations": {},
+              "options": {}
+            },
+            "lint": {
+              "cache": true,
+              "options": {
+                "cwd": "e2e",
+                "command": "eslint ."
+              },
+              "inputs": [
+                "default",
+                "^default",
+                "{workspaceRoot}/eslint.config.mjs",
+                "{projectRoot}/eslint.config.mjs",
+                "{workspaceRoot}/tools/eslint-rules/**/*",
+                {
+                  "externalDependencies": [
+                    "eslint"
+                  ]
+                }
+              ],
+              "outputs": [
+                "{options.outputFile}"
+              ],
+              "metadata": {
+                "technologies": [
+                  "eslint"
+                ],
+                "description": "Runs ESLint on project",
+                "help": {
+                  "command": "pnpm exec eslint --help",
+                  "example": {
+                    "options": {
+                      "max-warnings": 0
+                    }
+                  }
+                }
+              },
+              "executor": "nx:run-commands",
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "name": "e2e",
+          "$schema": "../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "sourceRoot": "e2e/src",
+          "tags": [
+            "type:e2e",
+            "scope:web"
+          ],
+          "implicitDependencies": [
+            "shell"
+          ]
+        }
+      }
+    },
+    "dependencies": {
+      "data-access-orders": [
+        {
+          "source": "data-access-orders",
+          "target": "models",
+          "type": "static"
+        },
+        {
+          "source": "data-access-orders",
+          "target": "data-access-ticks",
+          "type": "static"
+        }
+      ],
+      "data-access-ticks": [
+        {
+          "source": "data-access-ticks",
+          "target": "models",
+          "type": "static"
+        }
+      ],
+      "orderTicket": [
+        {
+          "source": "orderTicket",
+          "target": "models",
+          "type": "static"
+        },
+        {
+          "source": "orderTicket",
+          "target": "data-access-orders",
+          "type": "static"
+        },
+        {
+          "source": "orderTicket",
+          "target": "shared-ui",
+          "type": "static"
+        },
+        {
+          "source": "orderTicket",
+          "target": "data-access-ticks",
+          "type": "static"
+        }
+      ],
+      "shared-ui": [],
+      "simulator": [
+        {
+          "source": "simulator",
+          "target": "models",
+          "type": "static"
+        }
+      ],
+      "gateway": [
+        {
+          "source": "gateway",
+          "target": "models",
+          "type": "static"
+        }
+      ],
+      "models": [],
+      "shell": [
+        {
+          "source": "shell",
+          "target": "orderTicket",
+          "type": "implicit"
+        },
+        {
+          "source": "shell",
+          "target": "data-access-ticks",
+          "type": "static"
+        },
+        {
+          "source": "shell",
+          "target": "data-access-orders",
+          "type": "static"
+        },
+        {
+          "source": "shell",
+          "target": "models",
+          "type": "static"
+        },
+        {
+          "source": "shell",
+          "target": "shared-ui",
+          "type": "static"
+        }
+      ],
+      "e2e": [
+        {
+          "source": "e2e",
+          "target": "shell",
+          "type": "implicit"
+        }
+      ]
+    }
+  }
+}

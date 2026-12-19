@@ -1,0 +1,10 @@
+Nx project graph (9 projects): project [tags] -> dependencies
+data-access-orders   [type:data-access, scope:web] -> models, data-access-ticks
+data-access-ticks    [type:data-access, scope:web] -> models
+e2e                  [type:e2e, scope:web] -> shell
+gateway              [type:app, scope:server] -> models
+models               [type:models, scope:shared] -> -
+orderTicket          [type:app, scope:web] -> models, data-access-orders, shared-ui, data-access-ticks
+shared-ui            [type:ui, scope:web] -> -
+shell                [type:app, scope:web] -> orderTicket, data-access-ticks, data-access-orders, models, shared-ui
+simulator            [type:app, scope:server] -> models
