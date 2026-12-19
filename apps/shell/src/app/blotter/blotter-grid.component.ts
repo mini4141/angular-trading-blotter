@@ -103,6 +103,8 @@ export class BlotterGridComponent {
       const { ticks } = this.store.batch();
       untracked(() => {
         if (!this.api || ticks.length === 0 || this.current.size === 0) return;
+        // Re-read the rendered rows each batch (~40 nodes): a filter change re-renders rows without a viewport event.
+        this.onViewportChanged();
         for (const t of ticks) {
           const id = rowId(t);
           const prev = this.current.get(id);
@@ -124,6 +126,7 @@ export class BlotterGridComponent {
     this.api = e.api;
   }
 
+  /** Refreshes the rendered-row set and pushes the latest values of rows that changed while off screen. */
   onViewportChanged() {
     if (!this.api) return;
     this.visible = new Set(this.api.getRenderedNodes().map((n) => n.id ?? ''));

@@ -1,0 +1,9 @@
+PASS data-access-ticks libs/data-access/ticks/src/lib/tick-pipeline.spec.ts
+  batchTicks (marble)
+    √ buffers frames per window, drops empty windows and conflates per row (11 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        7.114 s, estimated 9 s
+Ran all test suites matching /tick-pipeline/i.

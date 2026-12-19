@@ -1,0 +1,80 @@
+
+ NX   Running target lint for 9 projects:
+
+- data-access-orders
+- data-access-ticks
+- orderTicket
+- shared-ui
+- simulator
+- gateway
+- models
+- shell
+- e2e
+
+
+
+> nx run models:lint
+
+> eslint .
+
+
+> nx run data-access-ticks:lint
+
+
+Linting "data-access-ticks"...
+
+✔ All files pass linting
+
+
+> nx run shared-ui:lint
+
+
+Linting "shared-ui"...
+
+✔ All files pass linting
+
+
+> nx run data-access-orders:lint
+
+
+Linting "data-access-orders"...
+
+✔ All files pass linting
+
+
+> nx run orderTicket:lint
+
+
+Linting "orderTicket"...
+
+✔ All files pass linting
+
+
+> nx run shell:lint
+
+
+Linting "shell"...
+
+✔ All files pass linting
+
+
+> nx run e2e:lint
+
+> eslint .
+
+
+> nx run simulator:lint
+
+> eslint .
+
+
+> nx run gateway:lint
+
+> eslint .
+
+
+
+
+ NX   Successfully ran target lint for 9 projects
+
+

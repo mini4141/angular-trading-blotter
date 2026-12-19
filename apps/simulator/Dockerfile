@@ -1,7 +1,7 @@
 # Built from the repo root after `nx build simulator` (a single esbuild bundle, no node_modules).
 FROM node:22.21-alpine
 WORKDIR /app
-ENV NODE_ENV=production
+ENV NODE_ENV=production NODE_OPTIONS=--max-old-space-size=256
 COPY dist/apps/simulator/main.js ./
 USER node
 EXPOSE 8080

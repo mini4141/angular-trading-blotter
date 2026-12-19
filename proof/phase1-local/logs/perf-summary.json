@@ -1,0 +1,103 @@
+{
+  "baseUrl": "http://localhost:8080",
+  "seconds": 300,
+  "traceSeconds": 15,
+  "gateway": {
+    "start": {
+      "inPerSec": 9998,
+      "outPerSec": 9999,
+      "framesPerSec": 20,
+      "clients": 1,
+      "skipped": 0
+    },
+    "end": {
+      "inPerSec": 10012,
+      "outPerSec": 9880,
+      "framesPerSec": 19.8,
+      "clients": 1,
+      "skipped": 0
+    }
+  },
+  "frames": {
+    "windows": 902,
+    "tasks": 4698,
+    "longTasks": 0,
+    "maxTaskMs": 14.154,
+    "p50": 1.6680000000014843,
+    "p95": 7.832666666665318,
+    "p99": 11.306666666667297,
+    "over16": 1,
+    "drawFrames": 884
+  },
+  "raf": {
+    "count": 899,
+    "p50": 16.700000000000728,
+    "p95": 16.799999999999272,
+    "dropped": 0
+  },
+  "heap": {
+    "startBytes": 44687668,
+    "endBytes": 44695140,
+    "growthPct": 0.01672049658084642,
+    "snapshotBytes": [
+      175868557,
+      174431138
+    ]
+  },
+  "samples": [
+    {
+      "t": 30,
+      "usedMb": 61.31,
+      "clientRate": "9,620"
+    },
+    {
+      "t": 60,
+      "usedMb": 47.87,
+      "clientRate": "11,080"
+    },
+    {
+      "t": 90,
+      "usedMb": 65.48,
+      "clientRate": "11,020"
+    },
+    {
+      "t": 120,
+      "usedMb": 65.01,
+      "clientRate": "10,080"
+    },
+    {
+      "t": 150,
+      "usedMb": 46.09,
+      "clientRate": "10,590"
+    },
+    {
+      "t": 180,
+      "usedMb": 59.1,
+      "clientRate": "9,650"
+    },
+    {
+      "t": 210,
+      "usedMb": 50.07,
+      "clientRate": "10,040"
+    },
+    {
+      "t": 240,
+      "usedMb": 54.43,
+      "clientRate": "9,500"
+    },
+    {
+      "t": 270,
+      "usedMb": 56.48,
+      "clientRate": "10,470"
+    },
+    {
+      "t": 300,
+      "usedMb": 62,
+      "clientRate": "10,610"
+    }
+  ],
+  "pass": {
+    "frames": true,
+    "heap": true
+  }
+}

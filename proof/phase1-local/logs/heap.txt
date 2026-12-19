@@ -1,0 +1,6 @@
+Heap snapshots (2026-12-19T03:31:34.738Z), forced GC before each
+t=0:     used JS heap 42.62 MB, snapshot file 167.72 MB
+t=300s: used JS heap 42.62 MB, snapshot file 166.35 MB
+Growth: 0.02 % (budget < 10 %) -> PASS
+Samples every 30 s (before GC): t+30s 61.31 MB, t+60s 47.87 MB, t+90s 65.48 MB, t+120s 65.01 MB, t+150s 46.09 MB, t+180s 59.1 MB, t+210s 50.07 MB, t+240s 54.43 MB, t+270s 56.48 MB, t+300s 62 MB
+Ticks processed during the run: 10012/s at the end

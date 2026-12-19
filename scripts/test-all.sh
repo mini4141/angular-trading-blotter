@@ -27,7 +27,7 @@ jest_all() {
 marble() { npx jest -c libs/data-access/ticks/jest.config.ts tick-pipeline --verbose 2>&1 | strip | tee "$T/marble.txt"; return "${PIPESTATUS[0]}"; }
 storybook() { npx nx run shared-ui:test-storybook --skip-nx-cache --output-style=static 2>&1 | strip | tee "$T/storybook-interactions.txt"; return "${PIPESTATUS[0]}"; }
 stack() { scripts/dev-up.sh; }
-e2e() { REPORT_DIR="$ROOT/$T" npx playwright test -c e2e/playwright.config.ts 2>&1 | strip | tee "$T/playwright.txt"; return "${PIPESTATUS[0]}"; }
+e2e() { REPORT_DIR="$(cygpath -m "$ROOT/$T" 2>/dev/null || echo "$ROOT/$T")" npx playwright test -c e2e/playwright.config.ts 2>&1 | strip | tee "$T/playwright.txt"; return "${PIPESTATUS[0]}"; }
 perf() { OUT_DIR="$L" node tools/perf/run.mjs 2>&1 | tee "$L/perf-run.txt"; return "${PIPESTATUS[0]}"; }
 lighthouse() {
   CHROME_PATH=$(node -e "process.stdout.write(require('playwright').chromium.executablePath())") \

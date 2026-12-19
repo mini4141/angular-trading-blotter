@@ -1,0 +1,18 @@
+✅  .lighthouseci/ directory writable
+✅  Configuration file found
+✅  Chrome installation found
+⚠️   GitHub token not set
+Healthcheck passed!
+
+Running Lighthouse 1 time(s) on http://localhost:8080/
+Run #1...done.
+Done running Lighthouse!
+
+Checking assertions against 1 URL(s), 1 total run(s)
+
+All results processed!
+
+Dumping 1 reports to disk at C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\5-angular-trading-blotter\dist\lighthouse-report...
+Done writing reports to disk.
+
+Done running autorun.

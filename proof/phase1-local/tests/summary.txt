@@ -1,0 +1,9 @@
+test-all @ 2026-12-19T03:32:32Z
+PASS  lint
+PASS  jest (unit, TestBed, Signal Store)
+PASS  rxjs marble
+PASS  storybook interaction tests
+PASS  stack up
+PASS  playwright e2e
+PASS  performance (trace + heap)
+PASS  lighthouse ci

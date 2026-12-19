@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="1" failures="0" errors="0" time="8.132">
+  <testsuite name="Order ticket (TestBed)" errors="0" failures="0" skipped="0" timestamp="2026-12-19T03:19:42" time="5.297" tests="1">
+    <testcase classname="Order ticket (TestBed) posts the order and confirms it from the orders store (WebSocket)" name="Order ticket (TestBed) posts the order and confirms it from the orders store (WebSocket)" time="0.328">
+    </testcase>
+  </testsuite>
+</testsuites>

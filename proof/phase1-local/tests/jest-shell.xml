@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="1" failures="0" errors="0" time="11.202">
+  <testsuite name="BlotterGridComponent (TestBed)" errors="0" failures="0" skipped="0" timestamp="2026-12-19T03:19:04" time="8.577" tests="1">
+    <testcase classname="BlotterGridComponent (TestBed) loads the universe into the grid and the store" name="BlotterGridComponent (TestBed) loads the universe into the grid and the store" time="0.573">
+    </testcase>
+  </testsuite>
+</testsuites>

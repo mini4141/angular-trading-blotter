@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="1" failures="0" errors="0" time="9.289">
+  <testsuite name="PriceCellComponent" errors="0" failures="0" skipped="0" timestamp="2026-12-19T03:16:58" time="4.733" tests="1">
+    <testcase classname="PriceCellComponent shows the price and marks the direction of a change" name="PriceCellComponent shows the price and marks the direction of a change" time="0.091">
+    </testcase>
+  </testsuite>
+</testsuites>

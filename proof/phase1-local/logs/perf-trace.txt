@@ -1,0 +1,7 @@
+Chrome trace summary (2026-12-19T03:31:34.737Z), http://localhost:8080, viewport 1600x900, headless Chromium
+Feed: simulator 10,000 ticks/s over 2,000 instruments x 25 venues; gateway in 9998/s, out 9999/s after conflation, 20 frames/s; client counter 9,010/s
+Trace window: 15 s, 4698 main-thread tasks, 902 frame windows of 16.7 ms
+Main-thread busy time per frame: p50 1.67 ms, p95 7.83 ms, p99 11.31 ms; windows over 16 ms: 1
+Long tasks (> 50 ms): 0; longest task 14.2 ms
+requestAnimationFrame intervals: p50 16.70 ms, p95 16.80 ms, intervals > 25 ms: 0 of 899
+Budget: p95 busy time < 16 ms -> PASS

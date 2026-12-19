@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="1" failures="0" errors="0" time="8.008">
+  <testsuite name="OrdersStore" errors="0" failures="0" skipped="0" timestamp="2026-12-19T03:18:24" time="5.42" tests="1">
+    <testcase classname="OrdersStore upserts orders by id, newest first" name="OrdersStore upserts orders by id, newest first" time="0.063">
+    </testcase>
+  </testsuite>
+</testsuites>

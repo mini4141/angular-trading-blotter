@@ -1,0 +1,13 @@
+[
+  {
+    "url": "http://localhost:8080/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\5-angular-trading-blotter\\dist\\lighthouse-report\\localhost--2026_12_19_03_32_04.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\5-angular-trading-blotter\\dist\\lighthouse-report\\localhost--2026_12_19_03_32_04.report.json",
+    "summary": {
+      "performance": 0.74,
+      "accessibility": 0.95,
+      "best-practices": 1
+    }
+  }
+]
